@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jalumoori Deepak — Full-Stack &amp; Agentic AI Developer</title>
+<meta name="description" content="Jalumoori Deepak — Full-stack and Agentic AI developer building scalable APIs, web applications, RAG systems, and LLM-powered agent workflows." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF7;
+    --bg-alt:#F2F1EA;
+    --card:#FFFFFF;
+    --ink:#15171B;
+    --ink-soft:#6B6E76;
+    --border:#E5E3DA;
+    --accent:#1F5C4E;
+    --accent-soft:#E7EEEC;
+    --accent-ink:#173F35;
+    --radius:10px;
+    --maxw:1120px;
+    --font-display:'Space Grotesk', 'Inter', sans-serif;
+    --font-body:'Inter', system-ui, sans-serif;
+    --font-mono:'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit;}
+  ul{margin:0; padding:0; list-style:none;}
+  h1,h2,h3{font-family:var(--font-display); margin:0; letter-spacing:-0.01em;}
+  p{margin:0;}
+
+  .wrap{
+    max-width:var(--maxw);
+    margin:0 auto;
+    padding-inline:20px;
+  }
+  @media (min-width:768px){ .wrap{ padding-inline:32px; } }
+
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--accent);
+    letter-spacing:0.02em;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px;
+    border-radius:50%;
+    background:var(--accent);
+    display:inline-block;
+  }
+
+  .visually-hidden{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--accent);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  /* ---------- NAV ---------- */
+  header.site-nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(250,250,247,0.86);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+  header.site-nav.scrolled{
+    border-bottom-color:var(--border);
+    box-shadow:0 1px 0 rgba(0,0,0,0.02);
+  }
+  .nav-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    font-family:var(--font-display);
+    font-weight:700;
+    font-size:18px;
+    text-decoration:none;
+    letter-spacing:-0.01em;
+  }
+  .brand span{color:var(--accent);}
+  nav.primary-links{
+    display:none;
+    gap:2px;
+  }
+  @media (min-width:860px){
+    nav.primary-links{ display:flex; align-items:center; gap:4px; }
+  }
+  nav.primary-links a{
+    text-decoration:none;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink-soft);
+    padding:8px 14px;
+    border-radius:8px;
+    transition:color .18s ease, background .18s ease;
+  }
+  nav.primary-links a:hover{ color:var(--ink); background:var(--bg-alt); }
+
+  .nav-cta{
+    display:none;
+  }
+  @media (min-width:860px){
+    .nav-cta{
+      display:inline-flex;
+      align-items:center;
+      font-family:var(--font-mono);
+      font-size:13px;
+      font-weight:500;
+      text-decoration:none;
+      color:var(--card);
+      background:var(--ink);
+      padding:9px 16px;
+      border-radius:8px;
+      transition:background .18s ease, transform .18s ease;
+    }
+    .nav-cta:hover{ background:var(--accent-ink); transform:translateY(-1px); }
+  }
+
+  .menu-btn{
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    width:40px; height:40px;
+    border:1px solid var(--border);
+    background:var(--card);
+    border-radius:8px;
+    cursor:pointer;
+  }
+  @media (min-width:860px){ .menu-btn{ display:none; } }
+  .menu-btn svg{ width:18px; height:18px; }
+  .menu-btn .icon-close{ display:none; }
+  .menu-btn[aria-expanded="true"] .icon-open{ display:none; }
+  .menu-btn[aria-expanded="true"] .icon-close{ display:block; }
+
+  #mobile-menu{
+    display:none;
+    border-top:1px solid var(--border);
+    background:var(--bg);
+  }
+  #mobile-menu.open{ display:block; }
+  #mobile-menu ul{ padding:12px 0 20px; display:flex; flex-direction:column; }
+  #mobile-menu a{
+    text-decoration:none;
+    font-size:16px;
+    font-weight:500;
+    color:var(--ink);
+    padding:13px 4px;
+    border-bottom:1px solid var(--border);
+  }
+  #mobile-menu li:last-child a{ border-bottom:none; }
+
+  /* ---------- BUTTONS ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    font-family:var(--font-body);
+    font-weight:600;
+    font-size:14.5px;
+    padding:13px 22px;
+    border-radius:9px;
+    text-decoration:none;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .18s ease, background .18s ease, border-color .18s ease, box-shadow .18s ease;
+    min-height:44px;
+  }
+  .btn-primary{ background:var(--ink); color:var(--bg); }
+  .btn-primary:hover{ background:var(--accent-ink); transform:translateY(-1px); }
+  .btn-secondary{ background:transparent; color:var(--ink); border-color:var(--border); }
+  .btn-secondary:hover{ border-color:var(--ink); transform:translateY(-1px); }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:56px 0 64px;
+  }
+  @media (min-width:860px){
+    .hero{ padding:96px 0 100px; }
+    .hero .wrap{
+      display:grid;
+      grid-template-columns:1.1fr 0.9fr;
+      gap:56px;
+      align-items:center;
+    }
+  }
+  .hero h1{
+    font-size:clamp(34px, 8vw, 56px);
+    line-height:1.05;
+    font-weight:700;
+  }
+  .hero .role{
+    font-family:var(--font-mono);
+    font-size:clamp(15px, 3vw, 18px);
+    color:var(--accent);
+    margin-top:16px;
+    font-weight:500;
+  }
+  .hero p.sub{
+    margin-top:18px;
+    color:var(--ink-soft);
+    font-size:16.5px;
+    max-width:52ch;
+  }
+  .hero-actions{
+    margin-top:32px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .hero-socials{
+    margin-top:28px;
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+  }
+  .hero-socials a{
+    display:inline-flex; align-items:center; gap:7px;
+    font-size:13.5px;
+    font-family:var(--font-mono);
+    color:var(--ink-soft);
+    text-decoration:none;
+    transition:color .18s ease;
+  }
+  .hero-socials a:hover{ color:var(--accent); }
+  .hero-socials svg{ width:16px; height:16px; }
+
+  /* terminal card */
+  .term-card{
+    margin-top:44px;
+    background:var(--ink);
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 20px 45px -25px rgba(20,22,26,0.55);
+  }
+  @media (min-width:860px){ .term-card{ margin-top:0; } }
+  .term-bar{
+    display:flex; align-items:center; gap:7px;
+    padding:12px 16px;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .term-dot{ width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.22); }
+  .term-bar span.label{
+    margin-left:8px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    color:rgba(255,255,255,0.4);
+  }
+  .term-body{
+    padding:20px 18px 22px;
+    font-family:var(--font-mono);
+    font-size:13px;
+    line-height:1.75;
+    color:#D7D9DE;
+  }
+  .term-body .req{ color:#8FD6C0; }
+  .term-body .status{ color:#8FD6C0; }
+  .term-body .key{ color:#9FB4FF; }
+  .term-body .str{ color:#E7C88A; }
+  .term-body .muted{ color:rgba(215,217,222,0.45); }
+
+  /* ---------- SECTION SHELL ---------- */
+  section{ padding:64px 0; }
+  section.alt{ background:var(--bg-alt); }
+  .section-head{ margin-bottom:36px; max-width:60ch; }
+  .section-head h2{ font-size:clamp(24px, 4vw, 32px); font-weight:700; }
+  .section-head p{ color:var(--ink-soft); margin-top:12px; font-size:15.5px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    gap:28px;
+  }
+  @media (min-width:768px){
+    .about-grid{ grid-template-columns:1fr 1fr; gap:48px; align-items:start; }
+  }
+  .about-copy p{ color:var(--ink-soft); font-size:16px; }
+  .about-copy p + p{ margin-top:14px; }
+  .about-stack{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:22px;
+  }
+  .about-stack .line{
+    display:flex; justify-content:space-between; align-items:baseline;
+    padding:9px 0;
+    border-bottom:1px dashed var(--border);
+    font-size:14px;
+  }
+  .about-stack .line:last-child{ border-bottom:none; }
+  .about-stack .line span:first-child{ color:var(--ink-soft); }
+  .about-stack .line span:last-child{ font-family:var(--font-mono); font-weight:500; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid;
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+  @media (min-width:640px){ .skills-grid{ grid-template-columns:1fr 1fr; } }
+  @media (min-width:1000px){ .skills-grid{ grid-template-columns:repeat(3, 1fr); } }
+  .skill-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:20px;
+    transition:border-color .18s ease, transform .18s ease;
+  }
+  .skill-card:hover{ border-color:var(--accent); transform:translateY(-2px); }
+  .skill-card h3{
+    font-family:var(--font-mono);
+    font-size:13px;
+    font-weight:600;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{
+    font-size:13px;
+    padding:6px 11px;
+    border-radius:99px;
+    background:var(--bg-alt);
+    color:var(--ink);
+    border:1px solid var(--border);
+    white-space:nowrap;
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .projects-list{ display:flex; flex-direction:column; gap:28px; }
+  .project-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:14px;
+    padding:26px 22px;
+    transition:box-shadow .2s ease, transform .2s ease, border-color .2s ease;
+  }
+  @media (min-width:768px){ .project-card{ padding:38px; } }
+  .project-card:hover{
+    box-shadow:0 24px 50px -32px rgba(20,22,26,0.35);
+    transform:translateY(-3px);
+    border-color:var(--border);
+  }
+  .project-top{
+    display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:14px;
+    margin-bottom:10px;
+  }
+  .project-card h3{ font-size:clamp(20px,3.4vw,25px); font-weight:700; }
+  .project-links{ display:flex; gap:10px; flex-wrap:wrap; }
+  .project-links a{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    text-decoration:none;
+    color:var(--ink);
+    border:1px solid var(--border);
+    padding:7px 12px;
+    border-radius:7px;
+    display:inline-flex; align-items:center; gap:6px;
+    transition:border-color .18s ease, color .18s ease;
+  }
+  .project-links a:hover{ border-color:var(--accent); color:var(--accent); }
+  .project-desc{ color:var(--ink-soft); font-size:15.5px; max-width:68ch; margin-top:6px; }
+  .project-card .tag-row{ margin-top:18px; }
+  .achievements{
+    margin-top:22px;
+    display:grid;
+    gap:10px;
+  }
+  @media (min-width:640px){ .achievements{ grid-template-columns:1fr 1fr; } }
+  .achievements li{
+    display:flex; gap:10px;
+    font-size:14.5px;
+    color:var(--ink);
+    align-items:flex-start;
+  }
+  .achievements li::before{
+    content:"→";
+    color:var(--accent);
+    font-family:var(--font-mono);
+    flex-shrink:0;
+    line-height:1.5;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:26px 22px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  @media (min-width:640px){
+    .edu-card{ flex-direction:row; justify-content:space-between; align-items:center; padding:30px 32px; }
+  }
+  .edu-card h3{ font-size:19px; font-weight:600; }
+  .edu-card .years{ color:var(--ink-soft); font-family:var(--font-mono); font-size:13.5px; margin-top:6px; }
+  .cgpa-pill{
+    font-family:var(--font-mono);
+    font-size:13.5px;
+    font-weight:600;
+    background:var(--accent-soft);
+    color:var(--accent-ink);
+    padding:10px 16px;
+    border-radius:9px;
+    white-space:nowrap;
+    align-self:flex-start;
+  }
+  @media (min-width:640px){ .cgpa-pill{ align-self:center; } }
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .stat-card{
+    background:var(--ink);
+    color:var(--bg);
+    border-radius:14px;
+    padding:34px 26px;
+    display:flex; flex-direction:column; gap:14px;
+  }
+  @media (min-width:768px){
+    .stat-card{ flex-direction:row; align-items:center; gap:40px; padding:44px 40px; }
+  }
+  .stat-num{
+    font-family:var(--font-display);
+    font-size:clamp(48px,9vw,72px);
+    font-weight:700;
+    color:#8FD6C0;
+    line-height:1;
+    flex-shrink:0;
+  }
+  .stat-text p:first-child{ font-weight:600; font-size:17px; }
+  .stat-text p.small{ color:rgba(250,250,247,0.62); font-size:14.5px; margin-top:8px; }
+  .stat-topics{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .stat-topics span{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:#D7D9DE;
+    border:1px solid rgba(255,255,255,0.16);
+    padding:5px 10px;
+    border-radius:99px;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:16px;
+    padding:44px 26px;
+    text-align:center;
+  }
+  @media (min-width:768px){ .contact-card{ padding:64px 40px; } }
+  .contact-card h2{ font-size:clamp(28px,5vw,40px); font-weight:700; }
+  .contact-card p.sub{
+    color:var(--ink-soft);
+    max-width:46ch;
+    margin:16px auto 0;
+    font-size:16px;
+  }
+  .contact-links{
+    margin-top:32px;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:12px;
+  }
+  .contact-links a{
+    display:inline-flex; align-items:center; gap:8px;
+    text-decoration:none;
+    font-size:14.5px;
+    font-weight:500;
+    color:var(--ink);
+    border:1px solid var(--border);
+    padding:12px 18px;
+    border-radius:9px;
+    transition:border-color .18s ease, transform .18s ease, color .18s ease;
+  }
+  .contact-links a:hover{ border-color:var(--accent); color:var(--accent); transform:translateY(-1px); }
+  .contact-links svg{ width:16px; height:16px; }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--border);
+    padding:32px 0;
+  }
+  .footer-inner{
+    display:flex; flex-direction:column; gap:14px;
+    text-align:center;
+  }
+  @media (min-width:640px){
+    .footer-inner{ flex-direction:row; justify-content:space-between; text-align:left; }
+  }
+  .footer-inner .who{ font-family:var(--font-display); font-weight:700; font-size:15px; }
+  .footer-inner .role{ color:var(--ink-soft); font-size:13.5px; margin-top:2px; }
+  .footer-links{ display:flex; gap:18px; justify-content:center; }
+  @media (min-width:640px){ .footer-links{ justify-content:flex-end; } }
+  .footer-links a{
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--ink-soft);
+    text-decoration:none;
+  }
+  .footer-links a:hover{ color:var(--accent); }
+
+  /* ---------- REVEAL ---------- */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* skip link */
+  .skip-link{
+    position:absolute; left:12px; top:-48px;
+    background:var(--ink); color:var(--bg);
+    padding:10px 16px; border-radius:8px;
+    font-size:13.5px; z-index:100;
+    transition:top .18s ease;
+  }
+  .skip-link:focus{ top:12px; }
+</style>
+</head>
+<body>
+
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand">Deepak<span>.</span></a>
+    <nav class="primary-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="#contact">GET /contact</a>
+    <button class="menu-btn" id="menuBtn" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu">
+      <svg class="icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+    </button>
+  </div>
+  <div id="mobile-menu">
+    <div class="wrap">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- HERO -->
+  <div id="top"></div>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">GET /developer/deepak</p>
+        <h1>Jalumoori Deepak</h1>
+        <p class="role">Full-Stack &amp; Agentic AI Developer</p>
+        <p class="sub">Building full-stack applications and intelligent AI systems — from scalable backend APIs and real-time features to retrieval-augmented generation and multi-step agent workflows.</p>
+        <div class="hero-actions">
+          <a href="#projects" class="btn btn-primary">View Projects</a>
+          <a href="#contact" class="btn btn-secondary">Contact Me</a>
+        </div>
+        <div class="hero-socials">
+          <a href="https://www.linkedin.com/in/deepak-jalumoori/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.5 8.65 23 11 23 15.03V21h-4v-5.28c0-1.26-.02-2.87-1.75-2.87-1.76 0-2.03 1.37-2.03 2.78V21h-4V9z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/DeepakJalumoori" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.2c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.55 2.34 1.1 2.91.84.09-.66.35-1.1.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.48.1 2.74.65.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.79-4.58 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.2 10.2 0 0 0 22 12.2C22 6.58 17.52 2 12 2z"/></svg>
+            GitHub
+          </a>
+          <a href="mailto:deepakjalmoori@email.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+
+      <div class="term-card" role="img" aria-label="Mock API response describing Deepak as a full-stack and Agentic AI developer">
+        <div class="term-bar">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="label">deepak — response</span>
+        </div>
+        <div class="term-body">
+<span class="req">GET</span> /developer/deepak<br>
+<span class="muted">Status:</span> <span class="status">200 OK</span><br>
+{<br>
+&nbsp;&nbsp;<span class="key">"role"</span>: <span class="str">"Full-Stack &amp; Agentic AI Developer"</span>,<br>
+&nbsp;&nbsp;<span class="key">"focus"</span>: [<span class="str">"Full-Stack"</span>, <span class="str">"RAG"</span>, <span class="str">"AI Agents"</span>, <span class="str">"APIs"</span>],<br>
+&nbsp;&nbsp;<span class="key">"stack"</span>: [<span class="str">"TypeScript"</span>, <span class="str">"Python"</span>, <span class="str">"Node.js"</span>, <span class="str">"LangGraph"</span>]<br>
+}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">GET /about</p>
+        <h2>About</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p>Full-stack and Agentic AI developer focused on building reliable backend systems, polished web applications, and LLM-powered workflows that turn unstructured information into useful, evidence-grounded actions.</p>
+          <p>Experienced with TypeScript, JavaScript, Python, Node.js, Express.js, React.js, and LangGraph. I build secure REST APIs, real-time applications, retrieval pipelines, and stateful AI workflows with an emphasis on validation, traceability, and dependable data handling.</p>
+        </div>
+        <div class="about-stack reveal">
+          <div class="line"><span>Core stack</span><span>TS · Python · Node</span></div>
+          <div class="line"><span>Frontend</span><span>React.js</span></div>
+          <div class="line"><span>Databases</span><span>MongoDB · PostgreSQL · SQLite</span></div>
+          <div class="line"><span>Focus area</span><span>Full-Stack · Agentic AI</span></div>
+          <div class="line"><span>Education</span><span>B.Sc (Hons) DS &amp; AI</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">GET /skills</p>
+        <h2>Technical Skills</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-card reveal">
+          <h3>Languages</h3>
+          <div class="tag-row">
+            <span class="tag">TypeScript</span><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">C++</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Frontend</h3>
+          <div class="tag-row">
+            <span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Bootstrap</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Backend</h3>
+          <div class="tag-row">
+            <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST APIs</span><span class="tag">API Design</span><span class="tag">JWT Authentication</span><span class="tag">Swagger/OpenAPI</span><span class="tag">FastAPI</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Databases</h3>
+          <div class="tag-row">
+            <span class="tag">MongoDB</span><span class="tag">PostgreSQL</span><span class="tag">MySQL</span><span class="tag">SQLite</span><span class="tag">SQLite FTS5</span><span class="tag">Database Indexing</span><span class="tag">Aggregation Pipelines</span><span class="tag">Transactions</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>AI &amp; Agentic Systems</h3>
+          <div class="tag-row">
+            <span class="tag">Agentic AI</span><span class="tag">LangGraph</span><span class="tag">RAG</span><span class="tag">LLM Integration</span><span class="tag">Groq SDK</span><span class="tag">Prompt Design</span><span class="tag">Evidence-Grounded Workflows</span><span class="tag">SQLite FTS5</span><span class="tag">PyMuPDF</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>CS Fundamentals</h3>
+          <div class="tag-row">
+            <span class="tag">Data Structures &amp; Algorithms</span><span class="tag">OOP</span><span class="tag">DBMS</span><span class="tag">Operating Systems</span><span class="tag">Problem Solving</span><span class="tag">Computer Networks</span>
+          </div>
+        </div>
+        <div class="skill-card reveal">
+          <h3>Tools &amp; Concepts</h3>
+          <div class="tag-row">
+            <span class="tag">Docker</span><span class="tag">Git</span><span class="tag">GitHub</span><span class="tag">Authentication &amp; Authorization</span><span class="tag">RBAC</span><span class="tag">CRUD</span><span class="tag">Concurrency</span><span class="tag">Race Condition Handling</span><span class="tag">Zod Validation</span><span class="tag">API Documentation</span><span class="tag">PDF Processing</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">GET /projects</p>
+        <h2>Projects</h2>
+        <p>Four backend and AI-powered systems, built end to end — from schema design to production deployment.</p>
+      </div>
+
+      <div class="projects-list">
+        <article class="project-card reveal">
+          <div class="project-top">
+            <h3>Foundry — AI Startup Discovery &amp; Outreach Workspace</h3>
+            <div class="project-links">
+              <a href="https://foundry-mu-eight.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live App
+              </a>
+            </div>
+          </div>
+          <p class="project-desc">A personal AI-powered startup discovery and founder-outreach workspace targeting pre-seed to Series C startups — combining PDF resume intelligence, live public source discovery, SQLite FTS5 RAG, and an 8-node LangGraph outreach workflow.</p>
+          <div class="tag-row">
+            <span class="tag">Python</span><span class="tag">LangGraph</span><span class="tag">SQLite FTS5</span><span class="tag">PyMuPDF</span><span class="tag">RAG</span><span class="tag">Agentic AI</span>
+          </div>
+          <ul class="achievements">
+            <li>Extracted and validated candidate skills, experience, education, and projects from PDF resumes (PyMuPDF + LLMProvider) with inline profile editing</li>
+            <li>Discovered pre-seed to Series C startups across live public sources (YC OSS, SEC EDGAR Form D, Greenhouse, Lever, Ashby, RSS feeds, and job boards)</li>
+            <li>Analyzed product, funding, and hiring signals with source URLs and timestamps, classifying Active vs. Hidden opportunities</li>
+            <li>Identified founders and public professional emails with explicit provenance and verification status, separated from generic company contacts</li>
+            <li>Implemented local SQLite FTS5 lexical RAG retrieval (evidence_documents_fts) and deterministic weighted match scoring (fit_v1, rank_v2)</li>
+            <li>Built an 8-node LangGraph outreach workflow with claim-level evidence grounding, optimistic concurrency (expected_version), and manual review lifecycle tracking</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <h3>Evently — Event Booking REST API</h3>
+            <div class="project-links">
+              <a href="https://evently-backend-ten.vercel.app/" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                Live API
+              </a>
+            </div>
+          </div>
+          <p class="project-desc">A secure RESTful event booking backend supporting organizers and attendees through role-based access control with JWT authentication.</p>
+          <div class="tag-row">
+            <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">JWT</span><span class="tag">Swagger</span>
+          </div>
+          <ul class="achievements">
+            <li>Designed and implemented 15+ REST API endpoints across auth, events, bookings, and analytics</li>
+            <li>Role-based access control (RBAC) for organizers and attendees using JWT authentication</li>
+            <li>Prevented overbooking under concurrent requests with MongoDB transactions and atomic updates</li>
+            <li>Eliminated race conditions while ensuring data consistency</li>
+            <li>Event discovery APIs with filtering, searching, sorting, and pagination</li>
+            <li>Optimized performance with MongoDB indexes and aggregation pipelines</li>
+            <li>Centralized error handling for consistent API behavior</li>
+            <li>Full API documentation via Swagger/OpenAPI</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <h3>DecisionTrace — AI Decision Management API</h3>
+            <div class="project-links">
+              <a href="https://github.com/DeepakJalumoori/DecisionTrace" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.2c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.55 2.34 1.1 2.91.84.09-.66.35-1.1.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.48.1 2.74.65.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.79-4.58 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.2 10.2 0 0 0 22 12.2C22 6.58 17.52 2 12 2z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+          <p class="project-desc">A TypeScript Express API for managing team decisions from meeting transcripts — enabling teams to ingest transcripts, extract explicit decisions with Groq AI, and track decision lifecycles with a full audit trail.</p>
+          <div class="tag-row">
+            <span class="tag">Node.js</span><span class="tag">TypeScript</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">Groq SDK</span><span class="tag">JWT</span><span class="tag">Zod</span>
+          </div>
+          <ul class="achievements">
+            <li>Built a modular TypeScript REST API across auth, teams, transcripts, and decisions</li>
+            <li>JWT authentication with bcrypt password hashing and team-level authorization middleware</li>
+            <li>AI-powered decision extraction from meeting transcripts via Groq SDK with ownership, due dates, and confidence</li>
+            <li>Computed SHA-256 source hashes for meeting transcript integrity</li>
+            <li>Request and LLM output validation using Zod schemas</li>
+            <li>Decision lifecycle resolution with full status change tracking and audit trail history</li>
+            <li>Centralized error handling and request logging middleware</li>
+          </ul>
+        </article>
+
+        <article class="project-card reveal">
+          <div class="project-top">
+            <h3>DevTinder — Developer Networking Platform</h3>
+            <div class="project-links">
+              <a href="https://github.com/DeepakJalumoori/DevTinder-Backend" target="_blank" rel="noopener noreferrer">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.2c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.55 2.34 1.1 2.91.84.09-.66.35-1.1.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.48.1 2.74.65.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.79-4.58 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.2 10.2 0 0 0 22 12.2C22 6.58 17.52 2 12 2z"/></svg>
+                GitHub
+              </a>
+            </div>
+          </div>
+          <p class="project-desc">A full-stack MERN developer networking platform enabling users to discover, connect, and communicate through a swipe-based interface.</p>
+          <div class="tag-row">
+            <span class="tag">React.js</span><span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">MongoDB</span><span class="tag">Socket.IO</span>
+          </div>
+          <ul class="achievements">
+            <li>Architected a full-stack MERN platform with 10+ RESTful API endpoints</li>
+            <li>Authentication, profile management, and connection requests</li>
+            <li>Secure JWT and bcrypt-based authentication protecting private routes and user data</li>
+            <li>Real-time one-to-one messaging integrated with Socket.IO</li>
+            <li>MongoDB schemas for users, connection requests, and chat messages</li>
+            <li>Complete CRUD functionality across the platform</li>
+            <li>Responsive React.js frontend with reusable components for desktop and mobile</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" class="alt">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">GET /education</p>
+        <h2>Education</h2>
+      </div>
+      <div class="edu-card reveal">
+        <div>
+          <h3>Bachelor of Science (Honours) in Data Science and Artificial Intelligence</h3>
+          <p class="years">2023 – 2027</p>
+        </div>
+        <span class="cgpa-pill">CGPA 8.1 / 10</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACHIEVEMENTS -->
+  <section id="achievements">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">GET /achievements</p>
+        <h2>Achievements</h2>
+      </div>
+      <div class="stat-card reveal">
+        <div class="stat-num">250+</div>
+        <div class="stat-text">
+          <p>Data Structures &amp; Algorithms problems solved in C++</p>
+          <p class="small">Across arrays, linked lists, stacks, queues, trees, graphs, and dynamic programming.</p>
+          <div class="stat-topics">
+            <span>Arrays</span><span>Linked Lists</span><span>Stacks</span><span>Queues</span><span>Trees</span><span>Graphs</span><span>Dynamic Programming</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="alt">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <p class="eyebrow" style="justify-content:center;">POST /contact</p>
+        <h2>Let's build something.</h2>
+        <p class="sub">Interested in working together or discussing a project? Feel free to reach out.</p>
+        <div class="contact-links">
+          <a href="mailto:deepakjalmoori@email.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            deepakjalmoori@email.com
+          </a>
+          <a href="https://www.linkedin.com/in/deepak-jalumoori/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3V9zm7 0h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C21.5 8.65 23 11 23 15.03V21h-4v-5.28c0-1.26-.02-2.87-1.75-2.87-1.76 0-2.03 1.37-2.03 2.78V21h-4V9z"/></svg>
+            LinkedIn
+          </a>
+          <a href="https://github.com/DeepakJalumoori" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.2c0 4.5 2.87 8.32 6.84 9.67.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.37-3.37-1.37-.46-1.18-1.11-1.5-1.11-1.5-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.55 2.34 1.1 2.91.84.09-.66.35-1.1.63-1.36-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.74 0 0 .84-.28 2.75 1.05a9.3 9.3 0 0 1 5 0c1.9-1.33 2.74-1.05 2.74-1.05.56 1.43.21 2.48.1 2.74.65.72 1.03 1.63 1.03 2.75 0 3.93-2.35 4.79-4.58 5.05.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.2 10.2 0 0 0 22 12.2C22 6.58 17.52 2 12 2z"/></svg>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <div>
+      <div class="who">Jalumoori Deepak</div>
+      <div class="role">Full-Stack &amp; Agentic AI Developer</div>
+    </div>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/deepak-jalumoori/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/DeepakJalumoori" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="mailto:deepakjalmoori@email.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav shadow on scroll
+  const nav = document.getElementById('siteNav');
+  const onScroll = () => {
+    if (window.scrollY > 8) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  };
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // Mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  function closeMenu(){
+    mobileMenu.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }
+  menuBtn.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', String(open));
+  });
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+  // Scroll reveal
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(el => el.classList.add('in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => io.observe(el));
+  }
+</script>
+
+</body>
+</html>
