@@ -8,14 +8,9 @@ import { PROJECTS } from "@/data/projects";
 interface CommandDockProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onOpenQuickMessage: () => void;
 }
 
-export function CommandDock({
-  open,
-  onOpenChange,
-  onOpenQuickMessage,
-}: CommandDockProps) {
+export function CommandDock({ open, onOpenChange }: CommandDockProps) {
   const navigate = useNavigate();
   const [copied, setCopied] = useState(false);
 
@@ -72,17 +67,6 @@ export function CommandDock({
             <kbd className="hidden rounded-[4px] border border-rule bg-surface px-1.5 py-0.5 text-[10px] sm:inline-flex">
               /
             </kbd>
-          </button>
-
-          <span className="h-5 w-px bg-rule" aria-hidden="true" />
-
-          <button
-            type="button"
-            onClick={onOpenQuickMessage}
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[8px] bg-accent px-3.5 font-mono text-[12px] font-medium text-canvas transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
-          >
-            <Mail className="h-3.5 w-3.5" aria-hidden="true" />
-            <span>Say hi</span>
           </button>
         </div>
       </div>

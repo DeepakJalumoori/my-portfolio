@@ -4,7 +4,6 @@ import { DossierShell } from "@/components/layout/DossierShell";
 import { Header } from "@/components/layout/Header";
 import { CommandDock } from "@/components/layout/CommandDock";
 import { Footer } from "@/components/layout/Footer";
-import { QuickMessageDialog } from "@/components/sections/QuickMessageDialog";
 import { HomePage } from "@/pages/HomePage";
 import { ProjectsPage } from "@/pages/ProjectsPage";
 import { ProjectDetailPage } from "@/pages/ProjectDetailPage";
@@ -20,7 +19,6 @@ function ScrollToTop() {
 
 export function App() {
   const [commandOpen, setCommandOpen] = useState(false);
-  const [quickMessageOpen, setQuickMessageOpen] = useState(false);
 
   return (
     <>
@@ -37,36 +35,17 @@ export function App() {
       <DossierShell>
         <main id="main">
           <Routes>
-            <Route
-              path="/"
-              element={
-                <HomePage onOpenQuickMessage={() => setQuickMessageOpen(true)} />
-              }
-            />
+            <Route path="/" element={<HomePage />} />
             <Route path="/projects" element={<ProjectsPage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
             <Route path="/contact" element={<ContactPage />} />
-            <Route
-              path="*"
-              element={
-                <HomePage onOpenQuickMessage={() => setQuickMessageOpen(true)} />
-              }
-            />
+            <Route path="*" element={<HomePage />} />
           </Routes>
         </main>
         <Footer />
       </DossierShell>
 
-      <CommandDock
-        open={commandOpen}
-        onOpenChange={setCommandOpen}
-        onOpenQuickMessage={() => setQuickMessageOpen(true)}
-      />
-
-      <QuickMessageDialog
-        open={quickMessageOpen}
-        onClose={() => setQuickMessageOpen(false)}
-      />
+      <CommandDock open={commandOpen} onOpenChange={setCommandOpen} />
     </>
   );
 }

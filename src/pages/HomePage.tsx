@@ -5,14 +5,10 @@ import { SelectedWork } from "@/components/sections/SelectedWork";
 import { CredentialsSection } from "@/components/sections/CredentialsSection";
 import { ContactBand } from "@/components/sections/ContactBand";
 
-interface HomePageProps {
-  onOpenQuickMessage: () => void;
-}
-
-export function HomePage({ onOpenQuickMessage }: HomePageProps) {
+export function HomePage() {
   return (
     <>
-      <HeroSection onOpenQuickMessage={onOpenQuickMessage} />
+      <HeroSection />
 
       <HatchDivider />
       <SkillMatrix />
@@ -24,7 +20,7 @@ export function HomePage({ onOpenQuickMessage }: HomePageProps) {
       <CredentialsSection />
 
       <HatchDivider />
-      <ContactBand onOpenQuickMessage={onOpenQuickMessage} />
+      <ContactBand />
     </>
   );
 }

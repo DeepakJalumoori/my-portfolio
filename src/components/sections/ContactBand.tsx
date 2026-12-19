@@ -1,13 +1,9 @@
 import { Link } from "react-router";
-import { ArrowRight, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowRight, Github, Linkedin } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
 
-interface ContactBandProps {
-  onOpenQuickMessage: () => void;
-}
-
-export function ContactBand({ onOpenQuickMessage }: ContactBandProps) {
+export function ContactBand() {
   return (
     <section id="contact" className="px-5 py-12 md:px-8">
       <div className="rounded-[10px] border border-rule bg-surface p-6 md:p-8">
@@ -25,20 +21,11 @@ export function ContactBand({ onOpenQuickMessage }: ContactBandProps) {
         <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <CopyEmailButton email={PROFILE.email} />
 
-          <button
-            type="button"
-            onClick={onOpenQuickMessage}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] bg-ink px-4 py-2 font-mono text-[12.5px] font-medium text-canvas transition-colors hover:bg-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
-          >
-            <Mail className="h-4 w-4" aria-hidden="true" />
-            <span>Quick Message</span>
-          </button>
-
           <Link
             to="/contact"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[8px] border border-rule bg-canvas px-4 py-2 font-mono text-[12.5px] text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[8px] bg-ink px-4 py-2 font-mono text-[12.5px] font-medium text-canvas transition-colors hover:bg-accent-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
-            <span>All Routes</span>
+            <span>Contact Page</span>
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
 

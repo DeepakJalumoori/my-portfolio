@@ -2,13 +2,8 @@ import { Link } from "react-router";
 import { ArrowUpRight, Github, Linkedin } from "lucide-react";
 import { PROFILE } from "@/data/profile";
 import { CopyEmailButton } from "@/components/ui/CopyEmailButton";
-import { ArchitectureCarousel } from "@/components/sections/ArchitectureCarousel";
 
-interface HeroSectionProps {
-  onOpenQuickMessage: () => void;
-}
-
-export function HeroSection({ onOpenQuickMessage }: HeroSectionProps) {
+export function HeroSection() {
   return (
     <section className="px-5 py-10 md:px-8 md:py-14">
       <div>
@@ -38,14 +33,6 @@ export function HeroSection({ onOpenQuickMessage }: HeroSectionProps) {
           <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
         </Link>
 
-        <button
-          type="button"
-          onClick={onOpenQuickMessage}
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[8px] border border-rule bg-canvas px-4 py-2 font-mono text-[12.5px] font-medium text-ink transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent cursor-pointer"
-        >
-          Quick Message
-        </button>
-
         <CopyEmailButton email={PROFILE.email} />
 
         <a
@@ -70,9 +57,6 @@ export function HeroSection({ onOpenQuickMessage }: HeroSectionProps) {
           <span className="hidden sm:inline">LinkedIn</span>
         </a>
       </div>
-
-      {/* Netflix-style horizontal Architecture Carousel */}
-      <ArchitectureCarousel />
     </section>
   );
 }
