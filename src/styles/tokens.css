@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-*: initial;
+
+  /* Light Default: Warm Drafting Paper + Forest Green */
+  --color-canvas: oklch(0.985 0.004 95);       /* #FAFAF7 */
+  --color-surface: oklch(0.956 0.008 95);      /* #F2F1EA */
+  --color-surface-2: oklch(0.925 0.01 95);
+  --color-ink: oklch(0.20 0.01 260);           /* #15171B */
+  --color-ink-muted: oklch(0.43 0.01 260);     /* >= 5.1:1 vs surface, >= 5.5:1 vs canvas */
+  --color-rule: oklch(0.895 0.01 90);
+  --color-accent: oklch(0.43 0.075 171);       /* #1F5C4E */
+  --color-accent-soft: oklch(0.94 0.015 170);
+  --color-accent-ink: oklch(0.33 0.065 171);
+
+  /* Typography (3 families max) */
+  --font-display: "Satoshi", "IBM Plex Sans", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Geometry */
+  --radius-none: 0px;
+  --radius-control: 8px;
+  --radius-diagram: 12px;
+  --container-rail: 840px;
+}
+
+:root {
+  color-scheme: light;
+}
+
+.dark {
+  color-scheme: dark;
+  --color-canvas: oklch(0.145 0.006 170);      /* Deep carbon-pine */
+  --color-surface: oklch(0.185 0.008 170);
+  --color-surface-2: oklch(0.225 0.01 170);
+  --color-ink: oklch(0.955 0.004 95);
+  --color-ink-muted: oklch(0.70 0.008 170);    /* AA+ on carbon-pine */
+  --color-rule: oklch(0.285 0.008 170);
+  --color-accent: oklch(0.76 0.095 166);       /* Muted sage-mint */
+  --color-accent-soft: oklch(0.22 0.028 170);
+  --color-accent-ink: oklch(0.86 0.07 166);
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hatch-divider {
+  height: 32px;
+  border-top: 1px solid var(--color-rule);
+  border-bottom: 1px solid var(--color-rule);
+  background-image: repeating-linear-gradient(
+    315deg,
+    color-mix(in oklab, var(--color-ink) 8%, transparent) 0px,
+    color-mix(in oklab, var(--color-ink) 8%, transparent) 1px,
+    transparent 1px,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
